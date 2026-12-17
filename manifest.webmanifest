@@ -1,0 +1,17 @@
+{
+  "name": "Leitura Labial",
+  "short_name": "Leitura Labial",
+  "description": "Jogo de grupo: fone no ouvido, celular na testa e a palavra só pelos lábios.",
+  "lang": "pt-BR",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#B5152F",
+  "theme_color": "#B5152F",
+  "icons": [
+    { "src": "icons/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Leitura Labial</title>
+  <meta name="description" content="Jogo de grupo: fone no ouvido, celular na testa e a palavra só pelos lábios.">
+  <meta name="theme-color" content="#B5152F">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icone-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="icons/icone-180.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Leitura Labial">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <main id="inicio">
+    <header class="topo">
+      <svg class="boca" viewBox="0 0 200 120" aria-hidden="true">
+        <path class="fundo-boca" d="M30 58 C60 44 140 44 170 58 C150 92 50 92 30 58Z"/>
+        <path class="dentes" d="M46 54 C75 47 125 47 154 54 C140 66 60 66 46 54Z"/>
+        <path class="labio" d="M10 58 C40 20 72 6 100 24 C128 6 160 20 190 58 C150 46 130 47 100 50 C70 47 50 46 10 58Z"/>
+        <path class="labio inferior" d="M10 58 C50 78 70 82 100 82 C130 82 150 78 190 58 C165 104 130 116 100 116 C70 116 35 104 10 58Z"/>
+      </svg>
+      <h1>Leitura Labial</h1>
+      <p>Fone no ouvido, celular na testa. Descubra a palavra só pelos lábios.</p>
+    </header>
+
+    <section>
+      <div class="linha"><h2 id="rot-tempo">Tempo da rodada</h2><output id="tempo-valor" class="valor"></output></div>
+      <input id="tempo" type="range" min="30" max="120" step="10" aria-labelledby="rot-tempo">
+      <div class="escala"><span>30 segundos</span><span>2 minutos</span></div>
+    </section>
+
+    <section>
+      <div class="linha"><h2>Categorias</h2><span id="cat-contagem" class="valor"></span></div>
+      <p class="nota">Toque para tirar ou colocar de volta.</p>
+      <div id="categorias"></div>
+      <div class="linha botoes">
+        <button id="cat-todas" class="leve" type="button">Ligar todas</button>
+        <button id="cat-nenhuma" class="leve" type="button">Desligar todas</button>
+      </div>
+      <details>
+        <summary>Escrever minhas palavras</summary>
+        <label class="nota" for="minhas">Uma por linha. Elas viram a categoria “Minhas palavras”.</label>
+        <textarea id="minhas" rows="5" placeholder="Nome da tia&#10;Piada da família"></textarea>
+      </details>
+    </section>
+
+    <section>
+      <h2>Música no fone</h2>
+      <div class="opcoes" role="radiogroup" aria-label="Música no fone">
+        <label><input type="radio" name="musica" value="app"><span><b>Música do app</b><small>Batida feita para cobrir as vozes. Fone ligado neste celular.</small></span></label>
+        <label><input type="radio" name="musica" value="arquivo"><span><b>Uma música minha</b><small id="nome-arquivo">Escolha um arquivo de áudio deste celular.</small></span></label>
+        <label><input type="radio" name="musica" value="nenhuma"><span><b>Tocar por fora</b><small>Spotify, YouTube ou fone ligado em outro aparelho.</small></span></label>
+      </div>
+      <input id="arquivo" type="file" accept="audio/*" hidden>
+      <div class="linha botoes">
+        <button id="ouvir" class="leve" type="button">Testar o som</button>
+        <button id="trocar-arquivo" class="leve" type="button" hidden>Trocar música</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Placar</h2>
+      <p class="nota">Opcional. Toque no nome de quem vai jogar agora.</p>
+      <div id="jogadores"></div>
+      <form id="novo-jogador" class="linha">
+        <input id="nome" maxlength="20" placeholder="Nome do jogador" aria-label="Nome do jogador" autocomplete="off" enterkeyhint="done">
+        <button class="leve" type="submit">Adicionar</button>
+      </form>
+      <button id="zerar" class="leve" type="button" hidden>Zerar pontos</button>
+    </section>
+
+    <section>
+      <h2>Controle</h2>
+      <div class="opcoes" role="radiogroup" aria-label="Controle">
+        <label><input type="radio" name="controle" value="inclinar"><span><b>Inclinar o celular</b><small>Para baixo: acertou. Para cima: pular.</small></span></label>
+        <label><input type="radio" name="controle" value="botoes"><span><b>Botões na tela</b><small>Alguém do grupo toca em Acertou ou Pular.</small></span></label>
+      </div>
+      <details>
+        <summary>Como se joga</summary>
+        <ol>
+          <li>Quem vai adivinhar põe o fone com a música alta, sem chegar a incomodar o ouvido.</li>
+          <li>Segura o celular deitado na testa, com a tela virada para o grupo.</li>
+          <li>O grupo fala a palavra da tela, olhando de frente.</li>
+          <li>Acertou? O grupo avisa e o jogador inclina a tela <b>para baixo</b>.</li>
+          <li>Quer pular? Inclina a tela <b>para cima</b>.</li>
+          <li>Depois de cada gesto, o celular volta para a posição reta e aparece a próxima palavra.</li>
+        </ol>
+      </details>
+    </section>
+
+    <div class="barra-jogar"><button id="jogar" type="button">Jogar</button></div>
+  </main>
+
+  <div id="rodada" hidden>
+    <button id="sair" type="button" aria-label="Pausar">II</button>
+    <div id="relogio"></div>
+    <div id="acertos"></div>
+    <div id="centro">
+      <div id="cat-atual"></div>
+      <div id="palavra"></div>
+      <div id="dica"></div>
+      <div id="acoes"></div>
+    </div>
+    <div id="barra"><i></i></div>
+  </div>
+
+  <main id="resultado" hidden>
+    <header class="topo">
+      <p id="res-nome"></p>
+      <div id="res-total"></div>
+      <p id="res-texto"></p>
+    </header>
+    <section>
+      <h2>Palavras da rodada</h2>
+      <p class="nota">Saiu errado? Toque na palavra para trocar.</p>
+      <div id="res-lista"></div>
+    </section>
+    <section id="res-placar" hidden><h2>Placar</h2><div id="res-jogadores"></div></section>
+    <div class="barra-jogar"><button id="voltar" class="leve" type="button">Início</button><button id="proximo" type="button">Jogar de novo</button></div>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
