@@ -31,17 +31,14 @@ button { cursor: pointer; touch-action: manipulation; user-select: none; -webkit
 }
 .topo h1 { font: 800 44px/1 var(--estreita); margin: 10px 0 8px; text-wrap: balance; }
 .topo p { margin: 0 auto; max-width: 30ch; text-wrap: balance; }
-.boca { width: 150px; display: block; margin: 0 auto; overflow: visible; }
-.labio { fill: #FF8C98; }
-.fundo-boca { fill: #4A0613; }
-.dentes { fill: #fff; }
-.inferior { animation: falar 2.6s ease-in-out infinite; }
+.logo { width: 150px; display: block; margin: 0 auto; }
+.fala { transform-origin: 100px 136px; animation: falar 2.6s ease-in-out infinite; }
 @keyframes falar {
   0%, 30%, 62%, 100% { transform: none; }
-  12%, 45% { transform: translateY(-9px); }
-  22%, 54% { transform: translateY(5px); }
+  12%, 45% { transform: scaleY(.35); }
+  22%, 54% { transform: scaleY(.9); }
 }
-@media (prefers-reduced-motion: reduce) { .inferior { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .fala { animation: none; } }
 
 section { padding: 22px 20px; border-bottom: 1px solid var(--linha); }
 h2 { font: 700 23px/1.15 var(--estreita); margin: 0; }
