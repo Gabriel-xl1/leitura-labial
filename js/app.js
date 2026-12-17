@@ -158,13 +158,45 @@ function aoAcelerar(e) {
 }
 async function ligarSensor() {
   sensor.pos = null; sensor.temOrientacao = false;
-  // O iPhone pergunta se pode usar o sensor. A resposta não decide nada aqui: se nenhuma
-  // leitura chegar em 2,5 s (negado ou sem sensor), a função andar() passa para os botões.
-  try { await globalThis.DeviceOrientationEvent?.requestPermission?.(); } catch { /* idem */ }
+  // No iPhone a licença já foi pedida por pedirLicenca(). Nos outros a resposta não decide nada:
+  // se nenhuma leitura chegar em 2,5 s, a função andar() passa para os botões.
+  if (!precisaLicenca) try { await globalThis.DeviceOrientationEvent?.requestPermission?.(); } catch { /* idem */ }
   if (!R) return;
   addEventListener("deviceorientation", aoOrientar);
   addEventListener("devicemotion", aoAcelerar);
 }
+// iPhone: o pedido precisa ser a primeira e única coisa feita no toque. Misturado com som e tela
+// cheia, o Safari pode negar sem perguntar. Ele também guarda um "não" até ser fechado por completo.
+const precisaLicenca = ehIOS && typeof globalThis.DeviceOrientationEvent?.requestPermission === "function";
+let licenca = !precisaLicenca;
+
+function mostrarLicenca(estado, detalhe = "") {
+  const telas = {
+    pedir: ["Libere o movimento", "O iPhone vai perguntar se o jogo pode usar o sensor de movimento. Toque em Permitir.", "Continuar"],
+    sim: ["Tudo certo", "O sensor está liberado. Agora é só jogar.", "Jogar"],
+    nao: ["O iPhone bloqueou o sensor", "", "Tentar de novo"],
+  };
+  const [titulo, texto, botao] = telas[estado];
+  $("lic-titulo").textContent = titulo;
+  $("lic-texto").textContent = texto;
+  $("lic-texto").hidden = !texto;
+  $("lic-passos").hidden = $("lic-botoes").hidden = estado !== "nao";
+  $("lic-detalhe").textContent = detalhe;
+  $("lic-ok").textContent = botao;
+  $("lic-ok").onclick = estado === "sim" ? () => { $("licenca").close(); iniciar(); } : pedirLicenca;
+  if (!$("licenca").open) $("licenca").showModal();
+}
+function pedirLicenca() {
+  let pedido;
+  try { pedido = DeviceOrientationEvent.requestPermission(); } catch (e) { pedido = Promise.reject(e); }
+  pedido.then(r => {
+    licenca = r === "granted";
+    mostrarLicenca(licenca ? "sim" : "nao", licenca ? "" : `Resposta do iPhone: ${r}`);
+  }, e => mostrarLicenca("nao", `Resposta do iPhone: ${e?.name ?? e}`));
+}
+$("lic-botoes").onclick = () => { $("licenca").close(); iniciar({ soBotoes: true }); };
+$("lic-fechar").onclick = () => $("licenca").close();
+
 function desligarSensor() {
   removeEventListener("deviceorientation", aoOrientar);
   removeEventListener("devicemotion", aoAcelerar);
@@ -209,13 +241,15 @@ const vibrar = v => { try { navigator.vibrate?.(v); } catch { /* sem vibração 
 let R = null;
 const agora = () => performance.now();
 
-async function iniciar() {
+async function iniciar({ soBotoes = false } = {}) {
   if (R || !ligadas().length) return;
+  const botoes = soBotoes || cfg.controle === "botoes";
+  if (!botoes && !licenca) return mostrarLicenca("pedir");
   R = {
     fase: "abrindo", total: cfg.tempo * 1000, resta: cfg.tempo * 1000, marca: 0, lista: [], atual: null,
     jogador: cfg.jogadores[cfg.vez] ?? null,
     sorteador: new Sorteador(ligadas(), cfg.usadas), detector: new DetectorInclinacao(),
-    botoes: cfg.controle === "botoes", retoDesde: 0, musicaFalhou: false, semSensor: "", relogio: 0, ultimoSegundo: 0,
+    botoes, retoDesde: 0, musicaFalhou: false, semSensor: "", relogio: 0, ultimoSegundo: 0,
   };
   const esta = R;
   // Som, sensor e tela cheia só são liberados pelo celular dentro do toque em Jogar.
@@ -429,8 +463,8 @@ function voltarInicio() {
   else irInicio();
 }
 $("voltar").onclick = voltarInicio;
-$("jogar").onclick = iniciar;
-$("proximo").onclick = iniciar;
+$("jogar").onclick = () => iniciar();
+$("proximo").onclick = () => iniciar();
 
 // ---------- Partida ----------
 document.querySelector(`[name=controle][value=${cfg.controle}]`).checked = true;

@@ -99,11 +99,11 @@ textarea, #nome {
   padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--linha);
 }
 .barra-jogar .leve { min-height: 58px; }
-#jogar, #proximo {
+#jogar, #proximo, #lic-ok {
   flex: 1; min-width: 0; min-height: 58px; border: 0; border-radius: 12px; background: var(--batom); color: #fff;
   font: 800 25px/1.1 var(--estreita); overflow-wrap: anywhere;
 }
-#jogar:active, #proximo:active { background: var(--batom-escuro); }
+#jogar:active, #proximo:active, #lic-ok:active { background: var(--batom-escuro); }
 #jogar:disabled { background: #8A6E6B; }
 
 /* Rodada: sempre deitada. O app.js gira o bloco quando o celular não vira a tela sozinho. */
@@ -150,3 +150,12 @@ body.jogando { overflow: hidden; }
 .res small { font-size: 15px; font-weight: 700; color: var(--tinta-2); flex: none; }
 .res.acerto small { color: var(--verde); }
 #res-jogadores { margin-top: 12px; }
+
+#licenca {
+  width: min(92vw, 440px); max-height: 92dvh; overflow-y: auto; border: 0; border-radius: 16px; padding: 24px 20px;
+  background: var(--creme); color: var(--tinta);
+}
+#licenca::backdrop { background: rgba(43, 10, 18, .7); }
+#licenca p { margin: 10px 0; }
+#licenca button { display: block; width: 100%; margin-top: 10px; }
+#lic-detalhe:empty { display: none; }

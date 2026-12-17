@@ -134,6 +134,23 @@
     <div class="barra-jogar"><button id="voltar" class="leve" type="button">Início</button><button id="proximo" type="button">Jogar de novo</button></div>
   </main>
 
+  <dialog id="licenca" aria-labelledby="lic-titulo">
+    <h2 id="lic-titulo"></h2>
+    <p id="lic-texto"></p>
+    <div id="lic-passos">
+      <p>O Safari guarda essa resposta até ser fechado. Para ele perguntar de novo:</p>
+      <ol>
+        <li>Feche o Safari por completo: deslize o dedo de baixo para cima até o meio da tela e jogue o Safari para cima.</li>
+        <li>Abra o jogo de novo e toque em Jogar.</li>
+        <li>Quando o iPhone perguntar, toque em <b>Permitir</b>.</li>
+      </ol>
+    </div>
+    <p id="lic-detalhe" class="nota"></p>
+    <button id="lic-ok" type="button"></button>
+    <button id="lic-botoes" class="leve" type="button">Jogar com botões na tela</button>
+    <button id="lic-fechar" class="leve" type="button">Voltar</button>
+  </dialog>
+
   <script type="module" src="js/app.js"></script>
 </body>
 </html>

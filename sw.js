@@ -1,7 +1,7 @@
 // Guarda o jogo no celular para funcionar sem internet.
 // Com internet, busca a versão mais nova (espera até 2,5 s); sem internet, usa a cópia guardada.
 const PREFIXO = "leitura-labial-";
-const CACHE = PREFIXO + "v2";
+const CACHE = PREFIXO + "v3";
 const ARQUIVOS = [
   "./", "index.html", "manifest.webmanifest", "css/estilo.css",
   "js/app.js", "js/jogo.js", "js/palavras.js", "js/som.js",
